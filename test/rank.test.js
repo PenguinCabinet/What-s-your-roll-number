@@ -31,3 +31,11 @@ test('bundled CSV files contain valid weights for at least 50 names each', async
     assert.ok(Math.abs(rows.reduce((sum, row) => sum + row.weight, 0) - 1) < 1e-12);
   }
 });
+
+test('given-name weights preserve the aggregated observed counts', async () => {
+  const rows = parseWeights(await readFile(new URL('../data/first_name.csv', import.meta.url), 'utf8'));
+  assert.equal(rows.length, 184);
+  assert.equal(new Set(rows.map(({ reading }) => reading)).size, rows.length);
+  assert.ok(Math.abs(rows.find(({ reading }) => reading === 'さくら').weight - 417 / 7779) < 1e-12);
+  assert.ok(Math.abs(rows.find(({ reading }) => reading === 'れん').weight - 398 / 7779) < 1e-12);
+});
