@@ -8,7 +8,7 @@ const percent = new Intl.NumberFormat('ja', { style: 'percent', maximumFractionD
 
 function DistributionChart({ rows, cumulative = false }) {
   const canvas = useRef(null);
-  const title = cumulative ? '累積分布：その番号以下になる確率' : '確率質量分布：その番号になる確率';
+  const title = cumulative ? '累積分布：その出席番号以下になる確率' : '確率質量分布：その出席番号になる確率';
 
   useEffect(() => {
     const chart = new Chart(canvas.current, {
