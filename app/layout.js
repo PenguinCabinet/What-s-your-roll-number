@@ -2,7 +2,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 export const metadata = {
   title: 'あなたの出席番号は？',
-  description: '氏名の読みとクラス人数から、あいうえお順の出席番号を予想します。',
+  description: '氏名とクラス人数から、あいうえお順の出席番号になるか予想します。',
 };
 
 export default function RootLayout({ children }) {

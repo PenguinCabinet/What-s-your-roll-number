@@ -12,7 +12,7 @@ export default async function Page() {
     <main className="container py-5" style={{ maxWidth: '56rem' }}>
       <header className="mb-4">
         <h1 className="display-6 fw-bold">あなたの出席番号は？</h1>
-        <p className="lead">氏名の読みとクラス人数を入力すると、あいうえお順で何番目になるかを予想します。</p>
+        <p className="lead">氏名とクラス人数から、あいうえお順の出席番号になるか予想します。</p>
       </header>
       <Predictor lastNames={lastNames} firstNames={firstNames} />
       <footer className="mt-4 small text-body-secondary">
@@ -20,6 +20,8 @@ export default async function Page() {
           <li>名字：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT</a>）の上位100件。重みは上位100件の推計人数に占める割合。</li>
           <li>名前：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7724864/">Ogihara の新生児名調査（2004〜2018年）</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）の184種類の読み。重みは集計対象7,779人に占める割合。</li>
         </ul>
+        <p>名字のライセンス：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT License</a>）<br />
+          名前のライセンス：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7724864/">Ogihara, Baby Names in Japan, 2004–2018</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">データ：CC0 1.0</a>）</p>
       </footer>
     </main>
   );
