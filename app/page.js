@@ -12,7 +12,7 @@ export default async function Page() {
     <main className="container py-5" style={{ maxWidth: '56rem' }}>
       <header className="mb-4">
         <h1 className="display-6 fw-bold">あなたの出席番号は？</h1>
-        <p className="lead">氏名とクラス人数から、あいうえお順の出席番号になるか予想します。</p>
+        <p className="lead">氏名とクラス人数から、あなたの出席番号を確率分布で予想します。</p>
       </header>
       <Predictor lastNames={lastNames} firstNames={firstNames} />
       <footer className="mt-4 small">
