@@ -6,22 +6,25 @@ import { calculateRanks, parseWeights } from '../lib/rank.js';
 const last = parseWeights('阿部,あべ,1\n佐藤,さとう,2\n渡辺,わたなべ,1');
 const first = parseWeights('葵,あおい,1\n花子,はなこ,1');
 
-test('sorts by surname, then given name; identical readings share a rank', () => {
-  assert.deepEqual(calculateRanks('さとう', 'はなこ', 3, last, first), [
+test('sorts by the combined reading; identical readings share a rank', () => {
+  assert.deepEqual(calculateRanks('さとうはなこ', 3, last, first), [
     { rank: 1, mass: 0.25, cumulative: 0.25 },
     { rank: 2, mass: 0.5, cumulative: 0.75 },
     { rank: 3, mass: 0.25, cumulative: 1 },
   ]);
+  const prefixLast = parseWeights('伊藤,いとう,1\n伊東田,いとうだ,1');
+  const onlyFirst = parseWeights('花子,はなこ,1');
+  assert.equal(calculateRanks('いとうはなこ', 2, prefixLast, onlyFirst)[1].mass, 0.5);
 });
 
 test('handles endpoints, a class of one, and large classes', () => {
-  assert.equal(calculateRanks('あべ', 'あおい', 3, last, first)[0].mass, 1);
-  assert.equal(calculateRanks('ん', 'はなこ', 3, last, first)[2].mass, 1);
-  assert.equal(calculateRanks('さとう', 'はなこ', 1, last, first)[0].mass, 1);
-  const rows = calculateRanks('さとう', 'はなこ', 1000, last, first);
+  assert.equal(calculateRanks('あべあおい', 3, last, first)[0].mass, 1);
+  assert.equal(calculateRanks('んはなこ', 3, last, first)[2].mass, 1);
+  assert.equal(calculateRanks('さとうはなこ', 1, last, first)[0].mass, 1);
+  const rows = calculateRanks('さとうはなこ', 1000, last, first);
   assert.ok(rows[499].mass > 0);
   assert.equal(rows.at(-1).cumulative, 1);
-  assert.throws(() => calculateRanks('さとう', 'はなこ', 2.5, last, first), RangeError);
+  assert.throws(() => calculateRanks('さとうはなこ', 2.5, last, first), RangeError);
 });
 
 test('bundled CSV files contain valid weights for at least 50 names each', async () => {

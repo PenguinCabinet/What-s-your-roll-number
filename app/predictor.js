@@ -58,14 +58,13 @@ export default function Predictor({ lastNames, firstNames }) {
   function calculate(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const last = form.get('last').trim().normalize('NFC');
-    const first = form.get('first').trim().normalize('NFC');
+    const fullName = form.get('fullName').replace(/\s+/gu, '').normalize('NFC');
     const hiragana = /^[ぁ-ゖゝゞー]+$/u;
     try {
-      if (!hiragana.test(last) || !hiragana.test(first)) {
-        throw new Error('名字と名の読みをひらがなで入力してください。');
+      if (!hiragana.test(fullName)) {
+        throw new Error('氏名の読みをひらがなで入力してください。');
       }
-      setRows(calculateRanks(last, first, Number(form.get('size')), lastNames, firstNames));
+      setRows(calculateRanks(fullName, Number(form.get('size')), lastNames, firstNames));
       setError('');
     } catch (failure) {
       setRows(null);
@@ -80,12 +79,8 @@ export default function Predictor({ lastNames, firstNames }) {
       <form className="card card-body mb-4" onSubmit={calculate} noValidate>
         <div className="row g-3">
           <div className="col-sm">
-            <label className="form-label" htmlFor="last">名字（ひらがな）</label>
-            <input className="form-control" id="last" name="last" placeholder="さとう" required />
-          </div>
-          <div className="col-sm">
-            <label className="form-label" htmlFor="first">名（ひらがな）</label>
-            <input className="form-control" id="first" name="first" placeholder="はなこ" required />
+            <label className="form-label" htmlFor="fullName">氏名（ひらがな）</label>
+            <input className="form-control" id="fullName" name="fullName" placeholder="さとうはなこ" autoComplete="off" required />
           </div>
           <div className="col-sm">
             <label className="form-label" htmlFor="size">クラス人数（自分を含む）</label>
