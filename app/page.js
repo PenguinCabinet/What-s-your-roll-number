@@ -20,6 +20,8 @@ export default async function Page() {
           <li>名字：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT</a>）の全1,998件。重みは、各名字の推計人数を掲載分の合計人数で割った割合。</li>
           <li>名前：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7724864/">Ogihara の新生児名調査（2004〜2018年）</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）の184種類の読み。重みは集計対象7,779人に占める割合。</li>
         </ul>
+        <h2 className="h6 mt-3">アルゴリズムの算出方法</h2>
+        <p>名字と名前の重みを掛け合わせ、自分より前に並ぶ氏名の重みを足します。その確率から、二項分布で各出席番号（自分より前の人数＋1）になる確率を求めます。</p>
         <p>名字のライセンス：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT License</a>）<br />
           名前のライセンス：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7724864/">Ogihara, Baby Names in Japan, 2004–2018</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">データ：CC0 1.0</a>）</p>
       </footer>
