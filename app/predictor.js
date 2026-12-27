@@ -12,15 +12,12 @@ function DistributionChart({ rows, cumulative = false }) {
 
   useEffect(() => {
     const chart = new Chart(canvas.current, {
-      type: cumulative ? 'line' : 'bar',
+      type: 'bar',
       data: {
-        labels: rows.map(({ rank }) => `${rank}番`),
+        labels: rows.map(({ rank }) => String(rank)),
         datasets: [{
           data: rows.map((row) => cumulative ? row.cumulative : row.mass),
           backgroundColor: cumulative ? '#087f5b' : '#0d6efd',
-          borderColor: '#087f5b',
-          pointRadius: 0,
-          stepped: cumulative,
         }],
       },
       options: {
@@ -31,7 +28,7 @@ function DistributionChart({ rows, cumulative = false }) {
           tooltip: { callbacks: { label: ({ raw }) => percent.format(raw) } },
         },
         scales: {
-          x: { ticks: { maxTicksLimit: 12 } },
+          x: { ticks: { autoSkip: true, autoSkipPadding: 2, maxRotation: 0 } },
           y: {
             beginAtZero: true,
             max: cumulative ? 1 : undefined,
