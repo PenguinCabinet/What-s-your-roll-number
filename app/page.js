@@ -17,7 +17,7 @@ export default async function Page() {
       <Predictor lastNames={lastNames} firstNames={firstNames} />
       <footer className="mt-4 small text-body-secondary">
         <ul className="mb-0">
-          <li>名字：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT</a>）の上位100件。重みは上位100件の推計人数に占める割合。</li>
+          <li>名字：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT</a>）の全1,998件。重みは、各名字の推計人数を掲載分の合計人数で割った割合。</li>
           <li>名前：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7724864/">Ogihara の新生児名調査（2004〜2018年）</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）の184種類の読み。重みは集計対象7,779人に占める割合。</li>
         </ul>
         <p>名字のライセンス：<a href="https://github.com/shuheilocale/japanese-personal-name-dataset">Japanese Personal Name Dataset</a>（<a href={`${process.env.PAGES_BASE_PATH ?? ''}/name-data-license.txt`}>MIT License</a>）<br />

@@ -27,10 +27,10 @@ test('handles endpoints, a class of one, and large classes', () => {
   assert.throws(() => calculateRanks('さとうはなこ', 2.5, last, first), RangeError);
 });
 
-test('bundled CSV files contain valid weights for at least 50 names each', async () => {
-  for (const name of ['last_name.csv', 'first_name.csv']) {
+test('bundled CSV files contain normalized weights for all source entries', async () => {
+  for (const [name, expectedCount] of [['last_name.csv', 1998], ['first_name.csv', 184]]) {
     const rows = parseWeights(await readFile(new URL(`../data/${name}`, import.meta.url), 'utf8'));
-    assert.ok(rows.length >= 50);
+    assert.equal(rows.length, expectedCount);
     assert.ok(Math.abs(rows.reduce((sum, row) => sum + row.weight, 0) - 1) < 1e-12);
   }
 });
